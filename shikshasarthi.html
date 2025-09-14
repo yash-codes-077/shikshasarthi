@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShikshaSarathi · Script Ninjas | SIH 2025</title>
+  <meta name="description" content="ShikshaSarathi — an offline-first, AI-powered multilingual learning platform for rural India. Prototype by Script Ninjas for Smart India Hackathon 2025." />
+  <meta name="theme-color" content="#6366f1">
+  
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta property="og:title" content="ShikshaSarathi · Script Ninjas | SIH 2025">
+  <meta property="og:description" content="An offline-first, AI-powered learning platform for rural India.">
+  <meta property="og:image" content="https://placehold.co/1200x630/6366f1/FFFFFF?text=ShikshaSarathi">
+  <meta property="og:url" content="#">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%236366f1'/%3E%3Ctext x='50' y='58' font-size='48' text-anchor='middle' fill='white' font-family='Inter, Arial'%3ES%3C/text%3E%3C/svg%3E">
+
+  <!-- Scripts & CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- 3D Model Viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+
+  <style>
+    :root{--accent1:#6366f1;--accent2:#a855f7;--accent3:#ec4899; --glow-color: rgba(168, 85, 247, 0.5);}
+    html,body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial; transition: background-color 0.3s, color 0.3s;}
+    
+    /* Dark Mode Styles */
+    .dark body { background-color: #0b1120; color: #cbd5e1; background-image: radial-gradient(circle at 1px 1px, rgba(203, 213, 225, 0.05) 1px, transparent 0); background-size: 20px 20px;}
+    .dark header { background-color: rgba(11, 17, 32, 0.7); border-color: #1e293b; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .dark .nav-link { color: #94a3b8; }
+    .dark .nav-link:hover, .dark .nav-link.active { color: white; text-shadow: 0 0 8px var(--glow-color); }
+    .dark .text-slate-800 { color: #f1f5f9; }
+    .dark .text-slate-600 { color: #94a3b8; }
+    .dark .text-slate-500 { color: #64748b; }
+    .dark .bg-slate-50 { background-color: #131b2f; }
+    .dark .bg-white { background-color: #1e293b; }
+    .dark .border-slate-200 { border-color: #334155; }
+    .dark .border-slate-100 { border-color: #334155; }
+    .dark .shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3), 0 1px 2px -1px rgba(0,0,0,0.3); }
+    .dark .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -4px rgba(0,0,0,0.3); }
+    .dark .glass { background: linear-gradient(180deg, rgba(30, 41, 59, 0.7), rgba(30, 41, 59, 0.6)); }
+    .dark .device { box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .dark .bg-gray-900 { background-color: #020617; }
+    .dark .bg-gray-800 { background-color: #111827; }
+    .dark .border-gray-700 { border-color: #4b5563; }
+    .dark .text-slate-300 { color: #d1d5db; }
+    .dark input, .dark textarea { color: white; background-color:#334155; }
+    .dark .timeline-dot::before { background-color: #334155; }
+    .dark .timeline-dot { border-color: #1e293b; }
+    .dark .timeline-line { background-color: #334155; }
+    .dark .interactive-prototype-bg { background-color: #0b1120; }
+    .dark .prototype-screen { background-color: #0b1120; }
+    .dark .pricing-card-featured { border-color: var(--accent2); box-shadow: 0 0 20px var(--glow-color); }
+    .dark #dark-mode-toggle { transform: rotate(180deg); }
+
+
+    /* Animated Hero Background */
+    .hero-bg{ background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3)); background-size: 400% 400%; animation: gradient-animation 15s ease infinite; }
+    .dark .hero-bg { background: linear-gradient(135deg, #1e293b, #334155, #0f172a); background-size: 400% 400%; animation: gradient-animation 20s ease infinite; }
+
+    @keyframes gradient-animation { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    
+    .gradient-text{background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .dark .gradient-text { background:linear-gradient(90deg, #a855f7, #ec4899); -webkit-background-clip:text; }
+    a:focus, button:focus, input:focus, textarea:focus{outline:3px solid rgba(99,102,241,0.18); outline-offset:3px}
+
+    /* Hero Text & Elements Animation */
+    .hero-title-char { display: inline-block; animation: text-reveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards; opacity: 0; transform-origin: bottom; }
+    @keyframes text-reveal { from { opacity: 0; transform: translateY(100%) rotateX(-90deg); } to { opacity: 1; transform: translateY(0) rotateX(0deg); } }
+    
+    .slider-item { animation: slide-up 0.5s ease-out forwards; }
+    @keyframes slide-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .progress-bar { animation: progress-fill 5s linear forwards; }
+    @keyframes progress-fill { from { width: 0%; } to { width: 100%; } }
+    
+    #hero-cta { animation: pulse-glow 2.5s infinite; }
+    @keyframes pulse-glow { 0%, 100% { transform: scale(1); box-shadow: 0 0 20px 0px rgba(255,255,255,0.2); } 50% { transform: scale(1.05); box-shadow: 0 0 30px 10px rgba(255,255,255,0.4); } }
+    .dark #hero-cta { background-color: var(--accent2); color: white; animation: pulse-glow-dark 2.5s infinite; }
+      @keyframes pulse-glow-dark { 0%, 100% { transform: scale(1); box-shadow: 0 0 20px 0px var(--glow-color); } 50% { transform: scale(1.05); box-shadow: 0 0 30px 10px var(--glow-color); } }
+    
+    .floating-icon { position: absolute; background-color: rgba(255,255,255,0.1); backdrop-filter: blur(5px); border-radius: 50%; padding: 0.75rem; animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+    .dark .floating-icon { background-color: rgba(30, 41, 59, 0.5); }
+    
+    /* Aurora effect */
+    #aurora { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(168, 85, 247, 0.15), transparent 40%); transition: background 0.2s linear; }
+    .dark #aurora { background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(168, 85, 247, 0.2), transparent 40%); }
+
+
+    /* Modal Styles */
+    .modal { transition: opacity 0.3s, transform 0.3s; }
+    .modal.hidden { opacity: 0; transform: scale(0.95); pointer-events: none; }
+    .chat-bubble { animation: pop-in 0.3s ease-out forwards; }
+    @keyframes pop-in { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+    
+    /* Interactive Prototype */
+    .prototype-screen { display: none; }
+    .prototype-screen.active { display: block; animation: fade-in 0.5s; }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .prototype-nav-btn.active { background-color: var(--accent1); color: white; box-shadow: 0 0 10px rgba(99, 102, 241, 0.5); }
+    .dark .prototype-nav-btn.active { background-color: var(--accent2); box-shadow: 0 0 10px var(--glow-color); }
+    .quiz-option:active, .prototype-nav-btn:active { transform: scale(0.98); transition: transform 0.1s; }
+    .xp-popup { animation: xp-animation 1.5s ease-out forwards; position: absolute; }
+    @keyframes xp-animation {
+        0% { opacity: 1; transform: translateY(0) scale(1); }
+        100% { opacity: 0; transform: translateY(-50px) scale(1.5); }
+    }
+    
+    /* Roadmap Timeline */
+    .timeline-item { position: relative; padding-left: 2.5rem; padding-bottom: 2rem; }
+    .timeline-dot { position: absolute; left: 0; top: .25rem; width: 1rem; height: 1rem; background-color: var(--accent1); border-radius: 9999px; border: 3px solid #fff; }
+    .timeline-line { position: absolute; left: .4rem; top: .25rem; bottom: -2rem; width: 2px; background-color: #e2e8f0; }
+    .timeline-item:last-child .timeline-line { display: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased leading-relaxed">
+
+  <!-- Floating Elements -->
+  <div class="fixed right-6 bottom-6 z-50 flex flex-col items-center gap-3">
+    <button id="dark-mode-toggle" class="h-12 w-12 rounded-full bg-white dark:bg-slate-700 shadow-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:scale-110 transition-transform" aria-label="Toggle dark mode">
+      <i data-lucide="sun" id="sun-icon"></i><i data-lucide="moon" id="moon-icon" class="hidden"></i>
+    </button>
+    <button id="ai-tutor-btn" class="h-14 w-14 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform animate-pulse" aria-label="Open AI Tutor Demo">
+      <i data-lucide="bot"></i>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed w-full z-40 top-0 left-0 bg-white/60 backdrop-blur-md border-b border-slate-200">
+    <div class="container mx-auto px-6 md:px-10 lg:px-20 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <span class="h-10 w-10 rounded-full flex items-center justify-center text-white font-bold" style="background:linear-gradient(90deg,var(--accent1),var(--accent2))">S</span>
+        <div class="leading-tight"><div class="font-bold text-slate-800">ShikshaSarathi</div><div class="text-xs text-slate-500 -mt-0.5">by <strong>SCRIPT NINJAS</strong></div></div>
+      </a>
+      <nav id="nav-menu" class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#problem" class="nav-link text-slate-600 hover:text-slate-900">Problem</a>
+        <a href="#solution" class="nav-link text-slate-600 hover:text-slate-900">Solution</a>
+        <a href="#prototype" class="nav-link text-slate-600 hover:text-slate-900">Prototype</a>
+        <a href="#tech" class="nav-link text-slate-600 hover:text-slate-900">Tech</a>
+        <a href="#sustainability" class="nav-link text-slate-600 hover:text-slate-900">Sustainability</a>
+        <a href="#roadmap" class="nav-link text-slate-600 hover:text-slate-900">Roadmap</a>
+        <a href="#team" class="nav-link text-slate-600 hover:text-slate-900">Team</a>
+        <a href="#contact" class="ml-4 inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-2 rounded-lg shadow-sm hover:scale-105 transition-transform">Contact <i data-lucide="chevron-right" class="h-4 w-4"></i></a>
+      </nav>
+      <button id="mobile-btn" class="md:hidden p-2 rounded-md text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200 bg-white dark:bg-slate-800">
+      <div class="px-6 py-4 flex flex-col gap-2">
+        <a href="#problem" class="mobile-nav-link py-2 text-slate-700 dark:text-slate-300">Problem</a>
+        <a href="#solution" class="mobile-nav-link py-2 text-slate-700 dark:text-slate-300">Solution</a>
+        <a href="#prototype" class="mobile-nav-link py-2 text-slate-700 dark:text-slate-300">Prototype</a>
+        <a href="#tech" class="mobile-nav-link py-2 text-slate-700 dark:text-slate-300">Tech</a>
+        <a href="#sustainability" class="mobile-nav-link py-2 text-slate-700 dark:text-slate-300">Sustainability</a>
+        <a href="#roadmap" class="mobile-nav-link py-2 text-slate-700 dark:text-slate-300">Roadmap</a>
+        <a href="#team" class="mobile-nav-link py-2 text-slate-700 dark:text-slate-300">Team</a>
+        <a href="#contact" class="mobile-nav-link mt-2 inline-block bg-indigo-600 text-white text-center py-2 rounded-lg">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="home" class="pt-24">
+
+    <!-- Hero -->
+    <section class="hero-bg text-white py-20 md:py-28 relative overflow-hidden">
+      <div id="aurora"></div>
+      <div class="absolute inset-0 z-10 dark:bg-black/20"></div>
+      <canvas id="particle-canvas" class="absolute inset-0 z-0 opacity-70"></canvas>
+      <div class="container mx-auto px-6 md:px-10 lg:px-20 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7" data-aos="fade-right">
+            <span class="inline-block text-sm font-semibold uppercase tracking-widest text-indigo-100">Smart India Hackathon 2025</span>
+            <h1 id="hero-title" class="mt-4 font-extrabold text-4xl md:text-5xl leading-tight [perspective:800px]">ShikshaSarathi: Bridging the Digital Divide in Education.</h1>
+            <div class="mt-6 h-16 relative"><div id="hero-slider" class="absolute inset-0"></div></div>
+            <div class="mt-8 flex flex-wrap gap-4 items-center">
+              <a href="#prototype" id="hero-cta" class="inline-flex items-center gap-3 bg-white text-indigo-700 font-semibold px-5 py-3 rounded-full shadow-lg transition">Launch Interactive Demo <i data-lucide="play-circle" class="h-5 w-5"></i></a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 h-96 relative" data-aos="zoom-in">
+             <model-viewer 
+                src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
+                alt="A 3D model of an astronaut" 
+                shadow-intensity="1" 
+                camera-controls 
+                auto-rotate 
+                ar-modes="webxr scene-viewer quick-look" 
+                poster="https://placehold.co/600x400/0b1120/a855f7?text=Loading+3D+Model..."
+                style="width: 100%; height: 100%; --mv-target-dist: 1m;">
+             </model-viewer>
+             <div class="floating-icon" style="top: 10%; left: 5%; animation-delay: 0s;"><i data-lucide="atom"></i></div>
+             <div class="floating-icon" style="top: 25%; right: 0%; animation-delay: 1s;"><i data-lucide="book-open"></i></div>
+             <div class="floating-icon" style="bottom: 15%; left: 15%; animation-delay: 2s;"><i data-lucide="calculator"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section id="stats" class="py-14 lg:py-20">
+      <div class="container mx-auto px-6 md:px-10 lg:px-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div data-aos="fade-up"><h3 class="text-4xl font-bold gradient-text" data-stat-target="5000">0</h3><p class="mt-2 text-slate-500">Students to be Impacted (Phase 1)</p></div>
+          <div data-aos="fade-up" data-aos-delay="100"><h3 class="text-4xl font-bold gradient-text" data-stat-target="50">0</h3><p class="mt-2 text-slate-500">Schools in Nabha</p></div>
+          <div data-aos="fade-up" data-aos-delay="200"><h3 class="text-4xl font-bold gradient-text" data-stat-target="3">0</h3><p class="mt-2 text-slate-500">Languages Supported</p></div>
+          <div data-aos="fade-up" data-aos-delay="300"><h3 class="text-4xl font-bold gradient-text" data-stat-target="100">0</h3><p class="mt-2 text-slate-500">% Offline Functionality</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section id="problem" class="py-14 lg:py-20 bg-slate-50">
+      <div class="container mx-auto px-6 md:px-10 lg:px-20">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-slate-800">The Widening Educational Gap</h2>
+            <p class="mt-3 text-slate-600 max-w-3xl mx-auto">In rural India, particularly in regions like Bareilly, the promise of digital education remains unfulfilled for millions. Students are left behind due to a critical lack of three core pillars.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-6 text-center" data-aos="fade-up">
+                <div class="inline-block bg-indigo-100 text-indigo-600 p-4 rounded-full"><i data-lucide="wifi-off" class="h-8 w-8"></i></div>
+                <h3 class="text-xl font-bold text-slate-800 mt-4">Access</h3>
+                <p class="text-slate-600 mt-2">Unreliable internet and a scarcity of affordable, low-spec devices create insurmountable barriers to online learning platforms.</p>
+            </div>
+            <div class="p-6 text-center" data-aos="fade-up" data-aos-delay="150">
+                <div class="inline-block bg-purple-100 text-purple-600 p-4 rounded-full"><i data-lucide="book-copy" class="h-8 w-8"></i></div>
+                <h3 class="text-xl font-bold text-slate-800 mt-4">Relevance</h3>
+                <p class="text-slate-600 mt-2">Generic, English-centric content fails to resonate with students' local context and linguistic backgrounds, leading to disengagement.</p>
+            </div>
+            <div class="p-6 text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="inline-block bg-pink-100 text-pink-600 p-4 rounded-full"><i data-lucide="user-check" class="h-8 w-8"></i></div>
+                <h3 class="text-xl font-bold text-slate-800 mt-4">Support</h3>
+                <p class="text-slate-600 mt-2">Overburdened teachers lack the tools for personalized student tracking, making it difficult to address individual learning needs effectively.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution -->
+    <section id="solution" class="py-14 bg-white">
+      <div class="container mx-auto px-6 md:px-10 lg:px-20">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <h2 class="text-3xl font-bold text-slate-800">Our Solution: A Self-Contained Educational Ecosystem</h2>
+          <p class="mt-3 text-slate-600 max-w-3xl mx-auto">ShikshaSarathi is an offline-first platform that brings the classroom to the student, no matter the location or connectivity. We deliver a complete learning experience on a single, affordable device.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-slate-50 p-6 rounded-2xl shadow hover:shadow-lg transition-shadow" data-aos="zoom-in"><div class="flex items-center gap-4"><div class="h-12 w-12 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 shrink-0"><i data-lucide="hard-drive"></i></div><div><h3 class="font-semibold text-slate-800">Offline-First by Design</h3><p class="text-sm text-slate-600">The entire curriculum and app functionality reside locally. Updates are delivered physically via SD cards, eliminating any dependency on the internet.</p></div></div></div>
+          <div class="bg-slate-50 p-6 rounded-2xl shadow hover:shadow-lg transition-shadow" data-aos="zoom-in" data-aos-delay="150"><div class="flex items-center gap-4"><div class="h-12 w-12 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600 shrink-0"><i data-lucide="cpu"></i></div><div><h3 class="font-semibold text-slate-800">Embedded AI Tutor</h3><p class="text-sm text-slate-600">Lightweight, on-device machine learning models provide personalized feedback, voice-assisted guidance, and adaptive learning paths for every student.</p></div></div></div>
+          <div class="bg-slate-50 p-6 rounded-2xl shadow hover:shadow-lg transition-shadow" data-aos="zoom-in" data-aos-delay="300"><div class="flex items-center gap-4"><div class="h-12 w-12 rounded-lg bg-pink-100 flex items-center justify-center text-pink-600 shrink-0"><i data-lucide="globe-2"></i></div><div><h3 class="font-semibold text-slate-800">Hyper-Localized Content</h3><p class="text-sm text-slate-600">In partnership with local educators, we provide a curriculum in Punjabi, Hindi, and English that is culturally and contextually relevant to students in Nabha.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Prototype -->
+    <section id="prototype" class="py-14 lg:py-20 bg-slate-50 interactive-prototype-bg">
+        <div class="container mx-auto px-6 md:px-10 lg:px-20">
+            <div class="text-center mb-12" data-aos="fade-up">
+              <h2 class="text-3xl font-bold text-slate-800">Experience ShikshaSarathi</h2>
+              <p class="mt-3 text-slate-600 max-w-2xl mx-auto">This interactive demo simulates the gamified learning experience, complete with unlockable content and progress tracking.</p>
+            </div>
+            <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-4" data-aos="fade-up">
+                <div class="aspect-[10/16] md:aspect-video rounded-lg overflow-hidden relative">
+                    <!-- Loading Spinner -->
+                    <div id="prototype-loader" class="absolute inset-0 bg-slate-100 dark:bg-slate-900/50 flex items-center justify-center z-20"><div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-indigo-500"></div></div>
+                    
+                    <!-- Prototype Screens -->
+                    <div id="screen-dashboard" class="prototype-screen active absolute inset-0 p-6 bg-slate-100 dark:prototype-screen overflow-y-auto">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-800">Dashboard</h3>
+                                <p class="text-slate-500">Welcome, Yash!</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex items-center gap-2 text-amber-500"><i data-lucide="flame"></i><span class="font-bold text-lg">7 Day Streak!</span></div>
+                                <div class="text-sm text-slate-500 flex items-center gap-1 justify-end"><i data-lucide="gem" class="h-4 w-4 text-cyan-500"></i> <span id="xp-total">150</span> XP</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <div class="col-span-2 bg-white dark:bg-slate-700 p-4 rounded-lg shadow">
+                                <h4 class="font-semibold text-slate-800">Daily Goal</h4>
+                                <p class="text-sm text-slate-500">Complete 2 lessons to earn a bonus!</p>
+                                <div class="w-full bg-slate-200 dark:bg-slate-600 rounded-full h-2.5 mt-2">
+                                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-700 p-4 rounded-lg shadow">
+                                <h4 class="font-semibold text-slate-800">Continue</h4>
+                                <p class="text-sm text-slate-500">Science: Ch. 1</p>
+                            </div>
+                            <div class="bg-white dark:bg-slate-700 p-4 rounded-lg shadow">
+                                <h4 class="font-semibold text-slate-800">Assignments</h4>
+                                <p class="text-sm text-slate-500">1 Due Tomorrow</p>
+                            </div>
+                            <div class="col-span-2 bg-white dark:bg-slate-700 p-4 rounded-lg shadow">
+                                <h4 class="font-semibold text-slate-800">Leaderboard</h4>
+                                <div class="text-sm text-slate-500 mt-1">1. Rohan (250 XP) <br> <strong>2. Yash (150 XP)</strong> <br> 3. Anjali (120 XP)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="screen-lesson" class="prototype-screen absolute inset-0 p-6 bg-slate-100 dark:prototype-screen">
+                         <h3 class="text-2xl font-bold text-slate-800">Science: The Water Cycle</h3>
+                         <p class="text-slate-500 mt-4">Water evaporates from oceans, forms clouds (condensation), and falls back as rain (precipitation).</p>
+                         <div class="mt-6 flex flex-wrap gap-3">
+                            <button class="bg-indigo-500 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-indigo-600 transition"><i data-lucide="volume-2"></i> Play Audio (Punjabi)</button>
+                            <button class="bg-purple-500 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-purple-600 transition opacity-50 cursor-not-allowed" disabled><i data-lucide="box"></i> Launch AR Lab (Coming Soon)</button>
+                         </div>
+                    </div>
+
+                    <div id="screen-quiz" class="prototype-screen absolute inset-0 p-6 bg-slate-100 dark:prototype-screen">
+                        <h3 class="text-2xl font-bold text-slate-800">Quiz: Chapter 3</h3>
+                        <p class="text-slate-600 mt-4">What is the process of water turning into vapor called?</p>
+                        <div class="space-y-3 mt-4" id="quiz-options">
+                            <button class="quiz-option w-full text-left p-3 bg-white dark:bg-slate-700 rounded-lg border-2 border-transparent hover:border-indigo-500">Condensation</button>
+                            <button class="quiz-option correct w-full text-left p-3 bg-white dark:bg-slate-700 rounded-lg border-2 border-transparent hover:border-indigo-500">Evaporation</button>
+                            <button class="quiz-option w-full text-left p-3 bg-white dark:bg-slate-700 rounded-lg border-2 border-transparent hover:border-indigo-500">Precipitation</button>
+                        </div>
+                        <div id="quiz-feedback" class="mt-4 h-10 flex items-center relative"></div>
+                    </div>
+                    
+                    <div id="screen-profile" class="prototype-screen absolute inset-0 p-6 bg-slate-100 dark:prototype-screen">
+                        <h3 class="text-2xl font-bold text-slate-800">My Profile</h3>
+                        <div class="flex flex-col items-center mt-6">
+                            <img src="https://ui-avatars.com/api/?name=Yash+Kumar&background=a855f7&color=fff&size=128" alt="Yash's Avatar" class="w-24 h-24 rounded-full shadow-lg">
+                            <h4 class="text-xl font-bold mt-4">Yash Kumar</h4>
+                            <div class="mt-4 flex items-center gap-4 text-center">
+                                <div><div class="font-bold text-2xl gradient-text" id="profile-xp">150</div><div class="text-sm text-slate-500">Total XP</div></div>
+                                <div><div class="font-bold text-2xl gradient-text">3</div><div class="text-sm text-slate-500">Badges Earned</div></div>
+                            </div>
+                            <div class="mt-6 font-semibold text-slate-800">Badges:</div>
+                            <div class="flex gap-4 mt-2">
+                                <div class="text-center" title="7-Day Streak"><div class="p-3 bg-amber-100 rounded-full text-amber-600"><i data-lucide="flame"></i></div></div>
+                                <div class="text-center" title="Science Whiz"><div class="p-3 bg-indigo-100 rounded-full text-indigo-600"><i data-lucide="flask-conical"></i></div></div>
+                                <div class="text-center" title="Perfect Score"><div class="p-3 bg-green-100 rounded-full text-green-600"><i data-lucide="target"></i></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Prototype Navigation -->
+                <div id="prototype-nav" class="flex justify-center gap-2 p-4 border-t border-slate-200">
+                    <button class="prototype-nav-btn active flex-1 md:flex-initial md:px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition" data-screen="dashboard"><i data-lucide="layout-dashboard"></i><span class="hidden md:inline">Dashboard</span></button>
+                    <button class="prototype-nav-btn flex-1 md:flex-initial md:px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition" data-screen="lesson"><i data-lucide="book-open"></i><span class="hidden md:inline">Lesson</span></button>
+                    <button class="prototype-nav-btn flex-1 md:flex-initial md:px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition" data-screen="quiz"><i data-lucide="file-question"></i><span class="hidden md:inline">Quiz</span></button>
+                    <button class="prototype-nav-btn flex-1 md:flex-initial md:px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition" data-screen="profile"><i data-lucide="user"></i><span class="hidden md:inline">Profile</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech" class="py-14 lg:py-20 bg-white">
+        <div class="container mx-auto px-6 md:px-10 lg:px-20">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-slate-800">Technology Stack</h2>
+                <p class="mt-3 text-slate-600 max-w-2xl mx-auto">This prototype is built with modern, lightweight technologies to demonstrate our vision effectively and efficiently.</p>
+            </div>
+            <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="flex flex-col items-center" data-aos="zoom-in"><img src="https://img.icons8.com/color/96/000000/html-5.png" alt="HTML5" class="h-20 w-20"><h4 class="mt-4 font-semibold text-slate-800">HTML5 & CSS3</h4><p class="text-sm text-slate-500">For a solid, semantic foundation.</p></div>
+                <div class="flex flex-col items-center" data-aos="zoom-in" data-aos-delay="100"><img src="https://img.icons8.com/color/96/000000/javascript.png" alt="JavaScript" class="h-20 w-20"><h4 class="mt-4 font-semibold text-slate-800">JavaScript (ES6+)</h4><p class="text-sm text-slate-500">To power all interactivity.</p></div>
+                <div class="flex flex-col items-center" data-aos="zoom-in" data-aos-delay="200"><img src="https://img.icons8.com/color/96/000000/tailwindcss.png" alt="Tailwind CSS" class="h-20 w-20"><h4 class="mt-4 font-semibold text-slate-800">Tailwind CSS</h4><p class="text-sm text-slate-500">For rapid, responsive UI development.</p></div>
+                <div class="flex flex-col items-center" data-aos="zoom-in" data-aos-delay="300"><img src="https://img.icons8.com/color/96/000000/tensorflow.png" alt="TensorFlow.js" class="h-20 w-20"><h4 class="mt-4 font-semibold text-slate-800">TensorFlow.js</h4><p class="text-sm text-slate-500">Concept for on-device AI Tutor.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability / Business Model -->
+    <section id="sustainability" class="py-14 lg:py-20 bg-slate-50">
+        <div class="container mx-auto px-6 md:px-10 lg:px-20">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-slate-800">Sustainability Model</h2>
+                <p class="mt-3 text-slate-600 max-w-3xl mx-auto">Our plan for long-term impact and growth is built on a multi-pronged approach involving key partnerships.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 text-center" data-aos="fade-up">
+                    <div class="inline-block bg-green-100 text-green-600 p-4 rounded-full"><i data-lucide="landmark" class="h-8 w-8"></i></div>
+                    <h3 class="text-xl font-bold text-slate-800 mt-4">B2G Partnerships</h3>
+                    <p class="text-slate-600 mt-2">Collaborating with state governments (e.g., Uttar Pradesh) to deploy in public school systems.</p>
+                </div>
+                <div class="p-6 text-center" data-aos="fade-up" data-aos-delay="150">
+                    <div class="inline-block bg-blue-100 text-blue-600 p-4 rounded-full"><i data-lucide="building-2" class="h-8 w-8"></i></div>
+                    <h3 class="text-xl font-bold text-slate-800 mt-4">CSR Funding</h3>
+                    <p class="text-slate-600 mt-2">Securing funding from corporate partners to sponsor device distribution and content development.</p>
+                </div>
+                <div class="p-6 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="inline-block bg-rose-100 text-rose-600 p-4 rounded-full"><i data-lucide="heart-handshake" class="h-8 w-8"></i></div>
+                    <h3 class="text-xl font-bold text-slate-800 mt-4">NGO Collaboration</h3>
+                    <p class="text-slate-600 mt-2">Working with on-the-ground NGOs for hyper-local content creation and teacher training programs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Roadmap -->
+    <section id="roadmap" class="py-14 lg:py-20 bg-white">
+        <div class="container mx-auto px-6 md:px-10 lg:px-20">
+            <div class="text-center mb-12" data-aos="fade-up">
+              <h2 class="text-3xl font-bold text-slate-800">Project Roadmap</h2>
+              <p class="mt-3 text-slate-600 max-w-2xl mx-auto">Our vision for ShikshaSarathi extends beyond the hackathon. Here is our strategic plan for development, deployment, and scaling.</p>
+            </div>
+            <div class="max-w-2xl mx-auto">
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-dot"></div><div class="timeline-line"></div>
+                    <p class="text-sm font-semibold text-indigo-600 dark:text-purple-400">Phase 1: Foundation (Q4 2025)</p>
+                    <h4 class="font-bold text-slate-800 mt-1">Pilot Program Launch</h4>
+                    <p class="text-slate-600 text-sm mt-1">Deploy in 10 schools in Nabha, gathering critical user feedback from 500+ students and teachers.</p>
+                </div>
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-dot"></div><div class="timeline-line"></div>
+                    <p class="text-sm font-semibold text-indigo-600 dark:text-purple-400">Phase 2: Expansion (Q1-Q2 2026)</p>
+                    <h4 class="font-bold text-slate-800 mt-1">District-Wide Rollout & Content Expansion</h4>
+                    <p class="text-slate-600 text-sm mt-1">Scale to all 50 schools in the Nabha district. Introduce Maths and Social Studies curriculum.</p>
+                </div>
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-dot"></div><div class="timeline-line"></div>
+                    <p class="text-sm font-semibold text-indigo-600 dark:text-purple-400">Phase 3: Innovation (Q3-Q4 2026)</p>
+                    <h4 class="font-bold text-slate-800 mt-1">AR Virtual Labs & Teacher Platform</h4>
+                    <p class="text-slate-600 text-sm mt-1">Integrate Augmented Reality for science labs. Launch a dedicated portal for teachers to create and share content.</p>
+                </div>
+                 <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-dot"></div>
+                    <p class="text-sm font-semibold text-indigo-600 dark:text-purple-400">Phase 4: Scale (2027 onwards)</p>
+                    <h4 class="font-bold text-slate-800 mt-1">State-Level Partnerships</h4>
+                    <p class="text-slate-600 text-sm mt-1">Collaborate with the Uttar Pradesh government and CSR partners to expand ShikshaSarathi across the entire state.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-14 lg:py-20 bg-slate-50">
+        <div class="container mx-auto px-6 md:px-10 lg:px-20">
+            <div class="text-center mb-12" data-aos="fade-up">
+              <h2 class="text-3xl font-bold text-slate-800">Meet the Script Ninjas</h2>
+              <p class="mt-3 text-slate-600 max-w-2xl mx-auto">We are a passionate team of developers, designers, and strategists dedicated to leveraging technology for social good.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8">
+                <div class="text-center" data-aos="fade-up"><img src="https://ui-avatars.com/api/?name=Shivam+Kumar&background=6366f1&color=fff&size=128" alt="Shivam Kumar" class="w-32 h-32 rounded-full mx-auto shadow-md"><h4 class="font-bold text-slate-800 mt-4">Shivam Kumar</h4><p class="text-sm text-slate-500">Team Lead</p></div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="50"><img src="https://ui-avatars.com/api/?name=Yash+Kumar&background=a855f7&color=fff&size=128" alt="Yash Kumar" class="w-32 h-32 rounded-full mx-auto shadow-md"><h4 class="font-bold text-slate-800 mt-4">Yash Kumar</h4><p class="text-sm text-slate-500">Lead Developer</p></div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100"><img src="https://ui-avatars.com/api/?name=Arjun+Singh&background=ec4899&color=fff&size=128" alt="Arjun Singh" class="w-32 h-32 rounded-full mx-auto shadow-md"><h4 class="font-bold text-slate-800 mt-4">Arjun Singh</h4><p class="text-sm text-slate-500">UI/UX Designer</p></div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="150"><img src="https://ui-avatars.com/api/?name=Mohm+Faaz&background=84cc16&color=fff&size=128" alt="Mohm Faaz" class="w-32 h-32 rounded-full mx-auto shadow-md"><h4 class="font-bold text-slate-800 mt-4">Mohm Faaz</h4><p class="text-sm text-slate-500">AI Specialist</p></div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200"><img src="https://ui-avatars.com/api/?name=Nikita&background=f59e0b&color=fff&size=128" alt="Nikita" class="w-32 h-32 rounded-full mx-auto shadow-md"><h4 class="font-bold text-slate-800 mt-4">Nikita</h4><p class="text-sm text-slate-500">Frontend Developer</p></div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="250"><img src="https://ui-avatars.com/api/?name=Soubhagya&background=10b981&color=fff&size=128" alt="Soubhagya" class="w-32 h-32 rounded-full mx-auto shadow-md"><h4 class="font-bold text-slate-800 mt-4">Soubhagya</h4><p class="text-sm text-slate-500">Backend Developer</p></div>
+            </div>
+        </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="bg-gray-900 text-white mt-12">
+    <div class="container mx-auto px-6 md:px-10 lg:px-20 py-10">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold">Ready to Build the Future of Education?</h2>
+        <p class="mt-3 text-slate-300 max-w-xl mx-auto">Let's connect. We're looking for partners, mentors, and feedback to bring ShikshaSarathi to every corner of India.</p>
+        <form id="contact-form" class="mt-6 max-w-xl mx-auto flex flex-col md:flex-row gap-3">
+            <input type="email" id="contact-email" name="email" placeholder="Enter your email address" required class="flex-grow p-3 rounded-full text-sm bg-gray-800 border border-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-white placeholder-gray-400">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold px-6 py-3 rounded-full shadow-lg hover:scale-105 transition-transform">
+              Contact Us <i data-lucide="send"></i>
+            </button>
+        </form>
+        <p id="form-feedback" class="text-sm mt-3 h-5"></p>
+      </div>
+      <div class="mt-12 text-center text-sm text-slate-400 border-t border-gray-800 pt-8">&copy; 2025 ShikshaSarathi — A Script Ninjas Innovation for SIH.</div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="chatbot-modal" class="modal fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl flex flex-col" data-aos="fade-up">
+      <div class="p-4 border-b border-slate-200 flex justify-between items-center"><div class="flex items-center gap-3"><div class="h-10 w-10 rounded-full bg-indigo-600 text-white flex items-center justify-center"><i data-lucide="bot"></i></div><div><h3 class="font-bold text-slate-800">AI Tutor</h3><p class="text-xs text-slate-500">Online</p></div></div><button id="close-chatbot" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Close chatbot"><i data-lucide="x"></i></button></div>
+      <div id="chat-window" class="flex-1 p-4 space-y-4 overflow-y-auto h-96 flex flex-col"></div>
+      <div id="chat-options" class="p-4 border-t border-slate-200"></div>
+    </div>
+  </div>
+  
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    lucide.createIcons();
+    AOS.init({duration:900, once:true, offset:80});
+
+    // --- DARK MODE ---
+    const darkModeToggle = document.getElementById('dark-mode-toggle'), sunIcon = document.getElementById('sun-icon'), moonIcon = document.getElementById('moon-icon'), html = document.documentElement;
+    const applyTheme = t => { 'dark' === t ? (html.classList.add('dark'), sunIcon.classList.add('hidden'), moonIcon.classList.remove('hidden')) : (html.classList.remove('dark'), sunIcon.classList.remove('hidden'), moonIcon.classList.add('hidden')); };
+    darkModeToggle.addEventListener('click', () => { const t = html.classList.contains('dark') ? 'light' : 'dark'; localStorage.setItem('theme', t); applyTheme(t); });
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    // --- MOBILE MENU ---
+    const mobileBtn = document.getElementById('mobile-btn'), mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', !isExpanded);
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // --- SCROLLSPY ---
+    const sections = document.querySelectorAll('main section[id]'), navLinks = document.querySelectorAll('#nav-menu .nav-link');
+    const scrollObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(n => { n.classList.remove('active', 'text-indigo-600', 'dark:text-white', 'font-semibold'); if (n.getAttribute('href') === '#' + id) { n.classList.add('active','text-indigo-600', 'dark:text-white', 'font-semibold'); } });
+        }
+      });
+    }, { rootMargin: "-50% 0px -50% 0px" });
+    sections.forEach(s => scrollObserver.observe(s));
+
+    // --- HERO SLIDER ---
+    const sliderContainer = document.getElementById('hero-slider');
+    const sliderItems = [
+      { icon: 'wifi-off', text: '100% Offline First for Uninterrupted Learning.' },
+      { icon: 'bot', text: 'AI-Powered Tutor for Personalized Guidance.' },
+      { icon: 'globe', text: 'Multilingual Support in Punjabi, Hindi & English.' }
+    ];
+    let currentSlide = 0;
+    const changeSlide = () => {
+      const item = sliderItems[currentSlide];
+      sliderContainer.innerHTML = `<div class="slider-item"><div class="flex items-center gap-3"><div class="h-12 w-12 rounded-lg bg-white/10 flex items-center justify-center"><i data-lucide="${item.icon}" class="h-5 w-5"></i></div><p class="text-xl text-slate-100">${item.text}</p></div><div class="mt-3 bg-white/20 h-1 rounded-full overflow-hidden"><div class="bg-white h-full progress-bar"></div></div></div>`;
+      lucide.createIcons();
+      currentSlide = (currentSlide + 1) % sliderItems.length;
+    };
+    setInterval(changeSlide, 5000);
+    changeSlide();
+
+    // --- HERO TITLE ANIMATION ---
+    const heroTitle = document.getElementById('hero-title');
+    heroTitle.innerHTML = heroTitle.textContent.split('').map((char, i) => `<span class="hero-title-char" style="animation-delay: ${i * 0.03}s">${char === ' ' ? '&nbsp;' : char}</span>`).join('');
+
+
+    // --- STATS COUNTER ---
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target, target = +el.dataset.statTarget; let current = 0; const increment = target / 100;
+          const interval = setInterval(() => { current += increment; if (current >= target) { el.innerText = target.toLocaleString(); clearInterval(interval); } else { el.innerText = Math.ceil(current).toLocaleString(); } }, 20);
+          statsObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-stat-target]').forEach(el => statsObserver.observe(el));
+
+    // --- PARTICLE CANVAS ---
+    const canvas = document.getElementById('particle-canvas'), ctx = canvas.getContext('2d');
+    let particles = [];
+    const resizeCanvas = () => { canvas.width = window.innerWidth; canvas.height = canvas.parentElement.offsetHeight; createParticles(); };
+    const createParticles = () => { particles = []; let count = (canvas.width * canvas.height) / 15000; for (let i = 0; i < count; i++) { particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, radius: Math.random() * 1.5 + 0.5 }); } };
+    const drawParticles = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = html.classList.contains('dark') ? 'rgba(168, 85, 247, 0.5)' : 'rgba(255, 255, 255, 0.5)';
+        particles.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); ctx.fill(); p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > canvas.width) p.vx *= -1; if (p.y < 0 || p.y > canvas.height) p.vy *= -1; });
+        requestAnimationFrame(drawParticles);
+    };
+    window.addEventListener('resize', resizeCanvas);
+    darkModeToggle.addEventListener('click', createParticles);
+    resizeCanvas(); drawParticles();
+
+    // --- AURORA EFFECT ---
+    document.getElementById('home').addEventListener('mousemove', e => {
+      document.getElementById('aurora').style.setProperty('--mouse-x', `${e.clientX}px`);
+      document.getElementById('aurora').style.setProperty('--mouse-y', `${e.clientY}px`);
+    });
+
+    // --- AI TUTOR CHATBOT ---
+    const chatbotBtn = document.getElementById('ai-tutor-btn'), chatbotModal = document.getElementById('chatbot-modal'), closeChatbotBtn = document.getElementById('close-chatbot'), chatWindow = document.getElementById('chat-window');
+    const chatScript = [
+      { from: 'ai', text: 'Hello! I am your AI Tutor. How can I help you with your studies today?' }, { from: 'user', text: 'Can you explain the water cycle?' },
+      { from: 'ai', text: 'Of course! The water cycle describes how water evaporates from the surface of the earth, rises into the atmosphere, cools and condenses into rain or snow in clouds, and falls again to the surface as precipitation.' },
+      { from: 'ai', text: 'Would you like a simple quiz on this topic?' },
+    ];
+    let messageIndex = 0;
+    const addChatMessage = () => {
+      if (messageIndex >= chatScript.length) return; const msg = chatScript[messageIndex]; const bubble = document.createElement('div');
+      bubble.className = `chat-bubble max-w-xs p-3 rounded-2xl ${msg.from === 'ai' ? 'bg-indigo-500 text-white self-start rounded-bl-lg' : 'bg-slate-200 dark:bg-slate-600 text-slate-800 self-end rounded-br-lg'}`;
+      bubble.style.alignSelf = msg.from === 'ai' ? 'flex-start' : 'flex-end'; bubble.innerText = msg.text;
+      chatWindow.appendChild(bubble); chatWindow.scrollTop = chatWindow.scrollHeight; messageIndex++;
+      setTimeout(addChatMessage, 1500 + Math.random() * 500);
+    };
+    chatbotBtn.addEventListener('click', () => { chatbotModal.classList.remove('hidden'); chatWindow.innerHTML = ''; messageIndex = 0; setTimeout(addChatMessage, 500); });
+    closeChatbotBtn.addEventListener('click', () => chatbotModal.classList.add('hidden'));
+
+    // --- INTERACTIVE PROTOTYPE ---
+    const prototypeNav = document.getElementById('prototype-nav');
+    const protoScreens = document.querySelectorAll('.prototype-screen');
+    const quizOptionsContainer = document.getElementById('quiz-options');
+    const quizFeedback = document.getElementById('quiz-feedback');
+    const loader = document.getElementById('prototype-loader');
+    const xpTotalDisplay = document.getElementById('xp-total');
+    const profileXpDisplay = document.getElementById('profile-xp');
+    let currentXp = 150;
+    
+    const showLoaderAndSwitch = (screenId) => {
+        loader.style.display = 'flex';
+        setTimeout(() => {
+            protoScreens.forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            lucide.createIcons(); // Re-render icons for the new screen
+            loader.style.display = 'none';
+        }, 500);
+    };
+
+    prototypeNav.addEventListener('click', (e) => {
+        const btn = e.target.closest('.prototype-nav-btn');
+        if (!btn) return;
+        
+        prototypeNav.querySelectorAll('.prototype-nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        showLoaderAndSwitch(`screen-${btn.dataset.screen}`);
+    });
+
+    quizOptionsContainer.addEventListener('click', (e) => {
+        const option = e.target.closest('.quiz-option');
+        if (!option) return;
+
+        quizFeedback.innerHTML = '';
+        const isCorrect = option.classList.contains('correct');
+        const feedbackText = isCorrect ? 'Correct! +10 XP' : 'Not quite. Try again!';
+        const feedbackColor = isCorrect ? 'text-green-500' : 'text-red-500';
+        
+        const feedbackSpan = document.createElement('span');
+        feedbackSpan.className = `${feedbackColor} font-semibold`;
+        feedbackSpan.textContent = feedbackText;
+        quizFeedback.appendChild(feedbackSpan);
+
+        if (isCorrect) {
+            const xpPopup = document.createElement('div');
+            xpPopup.className = 'xp-popup text-lg font-bold text-cyan-500';
+            xpPopup.textContent = '+10 XP';
+            quizFeedback.appendChild(xpPopup);
+            
+            currentXp += 10;
+            xpTotalDisplay.textContent = currentXp;
+            profileXpDisplay.textContent = currentXp;
+        }
+    });
+    
+    // Initial load
+    window.addEventListener('load', () => {
+        setTimeout(() => { loader.style.display = 'none'; }, 500);
+    });
+
+    // --- CONTACT FORM ---
+    const contactForm = document.getElementById('contact-form'), formFeedback = document.getElementById('form-feedback');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('contact-email').value;
+        if(email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            formFeedback.textContent = 'Thank you! We will be in touch shortly.';
+            formFeedback.className = 'text-sm mt-3 h-5 text-green-400';
+            contactForm.reset();
+        } else {
+            formFeedback.textContent = 'Please enter a valid email address.';
+            formFeedback.className = 'text-sm mt-3 h-5 text-red-400';
+        }
+        setTimeout(() => { formFeedback.textContent = ''; }, 4000);
+    });
+  </script>
+</body>
+</html>
